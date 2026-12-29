@@ -99,6 +99,54 @@ flowchart LR
 
 ---
 
+## 数值验证与定量对比曲线
+
+以下定量验证曲线直接取自已封存的真实计算验证结果，涵盖 `4x4` 块耦合（`CPR-AMG` / `Block-DILU`）与分离式 `SIMPLE`/`PIMPLE` 对比、时间收敛阶、商业软件对拍及实验测压站位验证。
+
+### CPR-AMG 预处理网格无关性扩展
+
+方腔网格加密测试（`8 x 8` 至 `64 x 64`，`MPI-4`，内迭代相对容差 `1e-6`）。`P2`（`CPR + Block-DILU`）平均 `FGMRES` 迭代次数保持平缓（`13.2` 至 `19.8`），而仅使用 `Block-DILU` 的 `P1` 在 `64 x 64` 网格上触及 `120` 步上限。
+
+![MPI-4 下 CPR-AMG 与 Block-DILU 网格加密扩展曲线](assets/validation-cpr-amg-scaling.png)
+
+### 稳态气动与壁面摩阻基准
+
+**NASA TMR 2DZP 湍流平板**：两套网格（`G2`、`G4`）的当地摩阻系数（`Cf x 1000`）与积分阻力（`Cd x 1000`）收敛历程。块耦合（`P1`、`P2`）与分离式 `SIMPLE` 终态曲线完全重合（相对差 `<= 3.93e-7`），外迭代步数显著减少。
+
+![湍流平板当地摩阻与积分阻力收敛对比](assets/validation-flat-plate-cf.png)
+
+**NACA 0012 翼型（`10 deg`，`k-omega SST`）**：两套网格（`G1`、`G3`）冷启动下的升力（`Cl`）、阻力（`Cd`）与俯仰力矩（`Cm`）收敛对比（`SIMPLE`、`Block-DILU` `P1`、`CPR + Block-DILU` `P2`）。
+
+![NACA 0012 10 度攻角升阻力与力矩收敛曲线](assets/validation-naca0012-loads.png)
+
+### 瞬态时间精度阶与滑移网格块耦合
+
+**旋转圆环时间步加密验证（`MPI-4`）**：以 `dt = 0.0025 s` 为参考轨迹，在 `dt = 0.04, 0.02, 0.01 s` 下统计转子体加权速度 RMS 误差。分离式 `PIMPLE` 与 `4x4` 块耦合曲线完全重合，一阶 `Euler` 实测阶 `1.010 / 1.005`，二阶 `Backward (BDF2)` 实测阶 `1.939 / 2.005`。
+
+![旋转圆环 Euler 与 BDF2 时间步加密收敛阶曲线](assets/validation-temporal-order.png)
+
+**瞬态离心泵滑移网格（`5 deg` 至 `60 deg`）**：按转子相位对比分离式 `PIMPLE` 与 `4x4` 块耦合的总压升、转子轴矩、单步外校正次数（`20` 降至 `6`）及单步墙钟耗时。图中单次原型轨迹加速比为 `3.39x`（峰值 RSS `1.27x`），生产三对中位加速比达 `3.67x`（峰值 RSS `1.24x`）。
+
+![离心泵滑移网格 PIMPLE 与 4x4 块耦合瞬态对比曲线](assets/validation-pump-sliding.png)
+
+### 自然对流方腔定量剖面（`Ra = 10^3` 至 `10^6`）
+
+`48 x 48` 拉伸网格（`Pr = 0.71`，`MPI-4`）下的热壁面局部 Nusselt 数（`Nu`）与方腔中心无量纲竖向速度（`vL/alpha`）剖面，耦合求解与分离式 `SIMPLE` 在三个数量级 Rayleigh 数下高度一致（平均 `Nu` 分别为 `1.11740`、`4.52219`、`8.85907`；加密至 `96 x 96` 后 `Ra = 10^6` 达 `Nu = 8.8334`，与 de Vahl Davis 基准 `8.817` 相差 `0.186%`）。
+
+![封闭方腔自然对流热壁 Nusselt 数与竖向速度剖面对比](assets/validation-natural-convection-profiles.png)
+
+### NREL Phase VI 叶片 110 测压孔压力分布与外校正敏感性
+
+**五主站展向压力系数（`r/R = 30.0%` 至 `95.0%`）**：110 个 NREL Table B-1 测压孔位上的弦向 `Cp` 分布，对比 PolyFlux 稳态 MRF、`360 deg` 滑移快照与 Fluent 稳态结果。
+
+![NREL Phase VI 五个展向截面 110 测压孔压力系数对比](assets/validation-nrel-cp-taps.png)
+
+**前 `35 deg` 滑移外校正次数敏感性 vs Fluent**：同源 MRF 初场下的推力、轴矩、末步真实残差及 `L1` 质量缺陷（`S0`：`5 deg`/20 次外校正，`S1`：`5 deg`/60 次外校正，`S2b`：调整松弛/20 次，`S3`：`2.5 deg`/20 次，`A5`：Fluent 参照）。提高外校正次数（`S1`）可将 `35 deg` 轴矩恢复至 `759.66 N m`（Fluent 为 `766.40 N m`，相对差 `-0.88%`）。
+
+![NREL Phase VI 前 35 度滑移外校正敏感性与 Fluent 对比曲线](assets/validation-nrel-phase-sweeps.png)
+
+---
+
 ## 代表性基准验证摘要
 
 完整表格、收敛判据、内存比及验证边界说明见 [`docs/benchmarks.md`](docs/benchmarks.md)。

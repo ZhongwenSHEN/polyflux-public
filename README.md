@@ -99,6 +99,54 @@ Left: three-region cold plate comparing ideal contact (`R" = 0`) against finite 
 
 ---
 
+## Numerical Validation
+
+Quantitative benchmark curves directly from archived verification runs comparing block-coupled (`4x4` CPR-AMG / Block-DILU) vs. segregated SIMPLE/PIMPLE baselines, commercial reference solutions, and experimental tap stations.
+
+### CPR-AMG Preconditioner Mesh-Independence Scaling
+
+Driven-cavity mesh refinement (`8 x 8` to `64 x 64`, `MPI-4`, relative inner tolerance `1e-6`). `P2` (`CPR + Block-DILU`) keeps mean `FGMRES` iterations nearly flat (`13.2` to `19.8`) across all refinement levels, whereas `P1` (`Block-DILU` alone) hits the `120`-iteration cap on `64 x 64`.
+
+![CPR-AMG vs. Block-DILU mesh-independence scaling on MPI-4](assets/validation-cpr-amg-scaling.png)
+
+### Steady Aerodynamic and Wall-Shear Benchmarks
+
+**NASA TMR 2DZP Turbulent Flat Plate**: Local skin friction (`Cf x 1000`) and integrated drag (`Cd x 1000`) histories on two grids (`G2`, `G4`). Coupled (`P1`, `P2`) and segregated `SIMPLE` endpoint curves overlap to within `3.93e-7` relative difference while converging in substantially fewer outer iterations.
+
+![Turbulent flat plate local skin friction and integrated drag convergence](assets/validation-flat-plate-cf.png)
+
+**NACA 0012 Airfoil (`10 deg`, `k-omega SST`)**: Cold-start `Cl`, `Cd`, and `Cm` convergence trajectories on two grids (`G1`, `G3`) comparing `SIMPLE`, `Block-DILU` (`P1`), and `CPR + Block-DILU` (`P2`).
+
+![NACA 0012 10-degree lift, drag, and moment convergence](assets/validation-naca0012-loads.png)
+
+### Transient Temporal Order and Sliding-Mesh Block Coupling
+
+**Rotating-Annulus Temporal Refinement (`MPI-4`)**: Volume-weighted rotor velocity RMS error across `dt = 0.04, 0.02, 0.01 s` against `0.0025 s` reference trajectories. Both segregated `PIMPLE` and `4x4` block-coupled paths overlap identically, recovering first-order `Euler` (`1.010 / 1.005`) and second-order `Backward (BDF2)` (`1.939 / 2.005`) convergence.
+
+![Euler and BDF2 temporal refinement on a rotating annulus](assets/validation-temporal-order.png)
+
+**Transient Centrifugal Pump Sliding Mesh (`5 deg` to `60 deg`)**: Phase-resolved total pressure rise, rotor torque, outer corrections per step (`20` down to `6`), and wall time per step comparing segregated `PIMPLE` against `4x4` block coupling. The plotted single-run trace records `3.39x` speedup (`1.27x` peak RSS); the production 3-pair median reaches `3.67x` (`1.24x` peak RSS).
+
+![Centrifugal pump sliding-mesh transient comparison between PIMPLE and 4x4 block coupling](assets/validation-pump-sliding.png)
+
+### Buoyancy-Driven Natural Convection Profiles (`Ra = 10^3` to `10^6`)
+
+Hot-wall local Nusselt number (`Nu`) and mid-cavity dimensionless vertical velocity (`vL/alpha`) on a `48 x 48` stretched grid (`Pr = 0.71`, `MPI-4`), confirming exact curve agreement between coupled and segregated `SIMPLE` solutions across three orders of magnitude in Rayleigh number (`Mean Nu = 1.11740`, `4.52219`, `8.85907`; refined `96 x 96` `Ra = 10^6` reaches `Nu = 8.8334`, `0.186%` vs. de Vahl Davis `8.817`).
+
+![Differentially heated cavity local Nusselt number and vertical velocity profiles](assets/validation-natural-convection-profiles.png)
+
+### NREL Phase VI Blade Pressure (`110` Taps) and Phase Outer-Sweep Convergence
+
+**Five-Station Spanwise Pressure Coefficient (`r/R = 30.0%` to `95.0%`)**: Chordwise `Cp` across 110 NREL Table B-1 tap locations comparing PolyFlux steady MRF, `360 deg` sliding-mesh snapshot, and Fluent steady reference.
+
+![NREL Phase VI blade pressure coefficient across five radial stations](assets/validation-nrel-cp-taps.png)
+
+**First `35 deg` Sliding-Mesh Outer-Sweep Sensitivity vs. Fluent**: Thrust, shaft torque, end-of-step residual, and `L1` mass defect from the same MRF start (`S0`: 20 sweeps at `5 deg`, `S1`: 60 sweeps at `5 deg`, `S2b`: relaxed 20 sweeps, `S3`: 20 sweeps at `2.5 deg`, `A5`: Fluent reference). Increasing outer sweeps (`S1`) recovers `35 deg` torque to `759.66 N m` vs. `766.40 N m` (`-0.88%`).
+
+![NREL Phase VI first 35-degree sliding-mesh outer-sweep sensitivity versus Fluent](assets/validation-nrel-phase-sweeps.png)
+
+---
+
 ## Representative Benchmark Summary
 
 Full tables, convergence tolerances, memory ratios, and verification notes are available in [`docs/benchmarks.md`](docs/benchmarks.md).
