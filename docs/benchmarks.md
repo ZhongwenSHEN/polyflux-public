@@ -83,6 +83,10 @@ Forensic single-factor attribution shows that `90.1%` (`+6.686 K`) of the peak-t
 
 ## 5. Disclosures
 
-- All 2D/3D figures in `assets/` use saved PolyFlux solution fields; the NREL Phase VI animation pairs time-resolved 72-step thrust/torque histories with the `360 deg` blade pressure snapshot.
-- On the 259k-cell extreme-pressure centrifugal pump, equal-budget load metrics meet window criteria, but local `k` peak and eddy-viscosity clipping differences remain elevated and are not claimed as locally converged turbulence equivalence.
-- Performance ratios depend on hardware, MPI layout, and mesh topology; the tables above report measured wall-clock ratios from identical machines and core counts.
+- **Visualization data provenance**:
+  - Geometry and mesh plates in `assets/` are rendered directly from unmodified mesh exports (`PolyPrism`, ANSYS Fluent Meshing, NASA TMR-derived grids, and structured verification grids).
+  - Physical-field figures and animations use saved PolyFlux solution fields (shaded 3D surfaces interpolate adjacent cell values at mesh vertices, section plots interpolate within each material domain, and streamlines/tracers are integrated from saved velocity fields; the solid-solid thermal contact normal profile plots discrete cell-center temperatures per region without cross-material interpolation). The NREL Phase VI animation pairs time-resolved 72-step thrust/torque histories with the `360 deg` blade pressure snapshot.
+  - Quantitative verification curves are plotted directly from archived verification records.
+- **NASA TMR 2DZP parallelism**: Primary solver manifests (`plannedRankCount: 1`) confirm that both prototype and production NASA TMR 2DZP flat-plate runs execute at `MPI-1`.
+- **High-head pump local turbulence**: On the 259k-cell extreme-pressure centrifugal pump, equal-budget load metrics meet window criteria, but local `k` peak and eddy-viscosity clipping differences remain elevated and are not claimed as locally converged turbulence equivalence.
+- **Hardware dependency**: Performance ratios depend on hardware, MPI layout, and mesh topology; the tables above report measured wall-clock ratios from identical machines and core counts.

@@ -1,33 +1,384 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>PolyFlux | Offline technical gallery</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PolyFlux | Offline Technical Gallery (V2.0)</title>
 <style>
-*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:#060e17;color:#eff7fb;font:17px/1.55 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:0 4vw 5rem}header,nav,.desc{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}header{margin:2rem 0 2.5rem;border-bottom:1px solid #24384b;padding-bottom:1.2rem}h1{font-size:1.3rem;margin:0}span,a{color:#62e7d5}nav{font-size:.95rem}a{text-decoration:none}a:hover{text-decoration:underline}video,img{width:100%;display:block;border-radius:8px}section{margin:0 0 3.2rem;scroll-margin:2rem}h2{margin:.75rem 0 .15rem;font-size:clamp(1.3rem,2.6vw,2rem);letter-spacing:-.03em}.group-title{margin:3.5rem 0 1.6rem;padding-bottom:.6rem;border-bottom:1px solid #24384b;font-size:clamp(1.6rem,3.2vw,2.4rem);color:#eff7fb;scroll-margin:1.5rem}.plot-frame{background:#fff;padding:.75rem;border-radius:10px;display:block}p{max-width:78ch;color:#aec2d2;margin:.4rem 0}footer{border-top:1px solid #25394b;padding-top:1rem}footer p{font-size:.92rem}video:focus-visible,a:focus-visible{outline:2px solid #5affd9}
-</style><main id="top"><header><h1><span>PolyFlux</span> &nbsp; Offline technical gallery</h1><nav><a href="#simulation-gallery">Simulation Gallery</a><a href="#geometry-mesh">Geometry &amp; Mesh</a><a href="#verification-validation">Verification &amp; Validation</a><a href="../README.md">README</a></nav></header>
-<h2 class="group-title" id="simulation-gallery">Simulation Gallery</h2>
-<section id="polyflux-cover"><video src="coolant-paths.mp4" poster="polyflux-cover.png" controls loop playsinline muted preload="none" aria-label="Liquid cooling"></video><div class="desc"><h2>Liquid cooling</h2><nav><a href="polyflux-cover.png">Full resolution</a><a href="coolant-paths.mp4">MP4</a><a href="coolant-paths.webp">Loop</a></nav></div><p>The cover follows 88 inlet seeds through a steady coolant field. Highlights move along integrated paths at one twentieth of the simulated speed. The solid is coloured by temperature.</p></section>
-<section id="liquid-cooling"><video src="cooling-scan.mp4" poster="liquid-cooling.png" controls loop playsinline muted preload="none" aria-label="Inside the heat sink"></video><div class="desc"><h2>Inside the heat sink</h2><nav><a href="liquid-cooling.png">Full resolution</a><a href="cooling-scan.mp4">MP4</a><a href="cooling-scan.webp">Loop</a></nav></div><p>The plane scans 120 mm of a steady solution. The right panels show cell temperatures and coolant speed on the same cross-section. Solid regions in the speed map are grey.</p></section>
-<section id="wind-turbine"><video src="rotor-loads.mp4" poster="wind-turbine.png" controls loop playsinline muted preload="none" aria-label="Wind turbine loads"></video><div class="desc"><h2>Wind turbine loads</h2><nav><a href="wind-turbine.png">Full resolution</a><a href="rotor-loads.mp4">MP4</a><a href="rotor-loads.webp">Loop</a></nav></div><p>The NREL Phase VI rotor makes one revolution in 72 recorded steps at 7 m/s inflow. Thrust and torque follow the recorded simulation history. The two blades carry the pressure snapshot at 360° throughout the rotation.</p></section>
-<section id="rotor-wake"><a href="rotor-wake.png"><img loading="lazy" src="rotor-wake.png" alt="Rotor wake"></a><div class="desc"><h2>Rotor wake</h2><nav><a href="rotor-wake.png">Full resolution</a></nav></div><p>The two vertical sections use the same axial velocity scale. The left field is the steady rotating-frame solution. The right field is the sliding-mesh result after one revolution. Cell boundaries remain visible in the coarse outer wake.</p></section>
-<section id="natural-convection"><video src="buoyant-flow.mp4" poster="natural-convection.png" controls loop playsinline muted preload="none" aria-label="Buoyant circulation"></video><div class="desc"><h2>Buoyant circulation</h2><nav><a href="natural-convection.png">Full resolution</a><a href="buoyant-flow.mp4">MP4</a><a href="buoyant-flow.webp">Loop</a></nav></div><p>In a cavity heated from the left, the wall-averaged Nusselt number is 8.833 at Ra = 10⁶. The moving tracers follow the steady velocity field at eight times simulated speed.</p></section>
-<section id="mixed-convection"><a href="mixed-convection.png"><img loading="lazy" src="mixed-convection.png" alt="Mixed convection"></a><div class="desc"><h2>Mixed convection</h2><nav><a href="mixed-convection.png">Full resolution</a></nav></div><p>The heated channel at Ri = 1 couples a solid base to the fluid above it. The two panels show the thermal field and the developing velocity profile.</p></section>
-<section id="thermal-contact"><a href="thermal-contact.png"><img loading="lazy" src="thermal-contact.png" alt="Thermal contact"></a><div class="desc"><h2>Thermal contact</h2><nav><a href="thermal-contact.png">Full resolution</a></nav></div><p>The area-weighted wall temperature jump increases from 0 to 5.32 K as the contact resistance increases from 0 to 0.0002 m² K/W. Heat through the aluminium–copper interface falls from 32.21 to 3.19 W.</p></section>
-<section id="dual-chip"><a href="dual-chip.png"><img loading="lazy" src="dual-chip.png" alt="Dual-chip package"></a><div class="desc"><h2>Dual-chip package</h2><nav><a href="dual-chip.png">Full resolution</a></nav></div><p>The exploded view separates two chips, the surrounding solid, the spreader and the coolant. The section preserves the actual geometry. Peak chip temperatures reach 320.49 and 319.65 K.</p></section>
-<h2 class="group-title" id="geometry-mesh">Geometry &amp; Mesh</h2>
-<section id="mesh-microchannel-heat-sink"><a href="mesh-microchannel-heat-sink.png"><img loading="lazy" src="mesh-microchannel-heat-sink.png" alt="Liquid-cooled microchannel heat sink geometry and conformal hexahedral mesh"></a><div class="desc"><h2>Liquid-cooled microchannel heat sink</h2><nav><a href="mesh-microchannel-heat-sink.png">Full resolution</a></nav></div><p>Mesh generated by PolyPrism: 1,176,678 coolant and 410,243 aluminum orthogonal hexahedral cells (1,586,921 total) sharing 40,783 conformal interface faces.</p></section>
-<section id="mesh-flat-plate"><a href="mesh-flat-plate.png"><img loading="lazy" src="mesh-flat-plate.png" alt="NASA TMR 2DZP flat plate boundary conditions and near-wall mesh spacing"></a><div class="desc"><h2>NASA TMR 2DZP flat plate</h2><nav><a href="mesh-flat-plate.png">Full resolution</a></nav></div><p>Derived from public NASA TMR 2DZP 2D structured benchmark grids (8,704 cells per grid). First-layer heights measured from the mesh are 0.12 mm (computed area-averaged y+ = 11.23) and 1.50 mm (computed y+ = 141.08); top boundary uses pressureOutlet (p = 0) in the derived setup.</p></section>
-<section id="mesh-naca-0012-domain"><a href="mesh-naca-0012-domain.png"><img loading="lazy" src="mesh-naca-0012-domain.png" alt="NACA 0012 farfield C-grid, wake topology, and leading/trailing-edge mesh"></a><div class="desc"><h2>NACA 0012 C-grid domain</h2><nav><a href="mesh-naca-0012-domain.png">Full resolution</a></nav></div><p>Derived from public NASA TMR 2DN00 2D structured C-grids (28,896 cells per grid), showing farfield extent, wake topology, leading edge, and trailing edge.</p></section>
-<section id="mesh-naca-0012-wall-spacing"><a href="mesh-naca-0012-wall-spacing.png"><img loading="lazy" src="mesh-naca-0012-wall-spacing.png" alt="NACA 0012 fine versus coarse near-wall spacing comparison"></a><div class="desc"><h2>NACA 0012 near-wall spacing</h2><nav><a href="mesh-naca-0012-wall-spacing.png">Full resolution</a></nav></div><p>Matched-scale leading-edge comparison at fixed cell count (28,896 cells per grid): nominal y+ ~ 1 (computed 0.94 at 10°) vs. nominal y+ ~ 50 (computed 46.52 at 10°).</p></section>
-<section id="mesh-centrifugal-pump"><a href="mesh-centrifugal-pump.png"><img loading="lazy" src="mesh-centrifugal-pump.png" alt="Centrifugal pump 3D fluid envelope, impeller/volute zones, and AMI mesh section"></a><div class="desc"><h2>Centrifugal pump</h2><nav><a href="mesh-centrifugal-pump.png">Full resolution</a></nav></div><p>Mesh generated by PolyPrism: 144,227 polyhedral cells (78,650 impeller + 65,577 volute) with surface envelope, axial cut, and AMI detail.</p></section>
-<section id="mesh-centrifugal-pump-interface"><a href="mesh-centrifugal-pump-interface.png"><img loading="lazy" src="mesh-centrifugal-pump-interface.png" alt="Centrifugal pump unwrapped cylindrical AMI interface mesh superposition"></a><div class="desc"><h2>Centrifugal pump AMI interface</h2><nav><a href="mesh-centrifugal-pump-interface.png">Full resolution</a></nav></div><p>Unwrapped cylindrical AMI superposition showing 2,443 impeller-side and 2,802 volute-side non-conformal faces meeting at radius 143.85 mm.</p></section>
-<section id="mesh-wind-turbine-domain"><a href="mesh-wind-turbine-domain.png"><img loading="lazy" src="mesh-wind-turbine-domain.png" alt="NREL Phase VI computational domain and exploded three-AMI rotor interfaces"></a><div class="desc"><h2>NREL Phase VI domain and AMI interfaces</h2><nav><a href="mesh-wind-turbine-domain.png">Full resolution</a></nav></div><p>Mesh generated in ANSYS Fluent Meshing Watertight Geometry workflow (1,648,601 cells). Rotor-side interface counts: front 3,355, cylinder 3,401, and rear 3,379 faces.</p></section>
-<section id="mesh-wind-turbine-blade"><a href="mesh-wind-turbine-blade.png"><img loading="lazy" src="mesh-wind-turbine-blade.png" alt="NREL Phase VI blade surface mesh, five radial tap stations, and near-wall section zoom"></a><div class="desc"><h2>NREL Phase VI rotor blade</h2><nav><a href="mesh-wind-turbine-blade.png">Full resolution</a></nav></div><p>Blade surface mesh with five marked radial stations (30.0%, 46.6%, 63.3%, 80.0%, 95.0%) and section/leading-edge volume mesh zoom at r = 3.185 m.</p></section>
-<section id="mesh-wind-turbine-pressure-stations"><a href="mesh-wind-turbine-pressure-stations.png"><img loading="lazy" src="mesh-wind-turbine-pressure-stations.png" alt="NREL Phase VI five radial blade sections with 110 pressure-tap locations"></a><div class="desc"><h2>NREL Phase VI pressure stations</h2><nav><a href="mesh-wind-turbine-pressure-stations.png">Full resolution</a></nav></div><p>All five radial sections rotated to local chord coordinates showing the 110 NREL Table B-1 pressure-tap extraction locations (22 per station).</p></section>
-<h2 class="group-title" id="verification-validation">Numerical Verification &amp; Validation</h2>
-<section id="validation-cpr-amg-scaling"><a class="plot-frame" href="validation-cpr-amg-scaling.png"><img loading="lazy" src="validation-cpr-amg-scaling.png" alt="CPR-AMG vs. Block-DILU scaling under mesh refinement on MPI-4"></a><div class="desc"><h2>CPR-AMG preconditioner scaling</h2><nav><a href="validation-cpr-amg-scaling.png">Full resolution</a></nav></div><p>Preconditioner scaling on MPI-4 driven-cavity grids (8×8 to 64×64, relative inner tolerance 1e-6). P2 (CPR + Block-DILU) stays at 13.2–19.8 mean FGMRES iterations while P1 hits the 120-iteration cap.</p></section>
-<section id="validation-flat-plate-cf"><a class="plot-frame" href="validation-flat-plate-cf.png"><img loading="lazy" src="validation-flat-plate-cf.png" alt="Streamwise Cf distribution and Cd convergence history on the turbulent flat plate"></a><div class="desc"><h2>NASA TMR 2DZP flat plate curves</h2><nav><a href="validation-flat-plate-cf.png">Full resolution</a></nav></div><p>Solver parity (MPI-1): streamwise Cf×1000 distributions vs. x (m) and Cd×1000 convergence histories vs. outer iteration on G2/G4. Prototype P1/P2 max relative diff ≤ 3.922e-7; production steadyCoupled ≤ 3.838e-7.</p></section>
-<section id="validation-naca0012-loads"><a class="plot-frame" href="validation-naca0012-loads.png"><img loading="lazy" src="validation-naca0012-loads.png" alt="NACA 0012 10-degree lift, drag, and moment convergence"></a><div class="desc"><h2>NACA 0012 (10°) load convergence</h2><nav><a href="validation-naca0012-loads.png">Full resolution</a></nav></div><p>Solver parity cold-start Cl, Cd, and Cm trajectories on fine (G1) and coarse (G3) near-wall grids comparing SIMPLE, Block-DILU (P1), and CPR + Block-DILU (P2).</p></section>
-<section id="validation-temporal-order"><a class="plot-frame" href="validation-temporal-order.png"><img loading="lazy" src="validation-temporal-order.png" alt="Euler and BDF2 temporal refinement on a rotating annulus"></a><div class="desc"><h2>Rotating annulus temporal order</h2><nav><a href="validation-temporal-order.png">Full resolution</a></nav></div><p>Method verification (S1 transient suite, MPI-4): Euler order 1.010/1.005 and BDF2 order 1.939/2.005. Segregated PIMPLE and 4×4 block-coupled RMS errors agree within 2e-10 m/s (relative diff &lt; 3e-6).</p></section>
-<section id="validation-pump-sliding"><a class="plot-frame" href="validation-pump-sliding.png"><img loading="lazy" src="validation-pump-sliding.png" alt="Centrifugal pump sliding-mesh transient comparison between PIMPLE and 4x4 block coupling"></a><div class="desc"><h2>Centrifugal pump sliding mesh</h2><nav><a href="validation-pump-sliding.png">Full resolution</a></nav></div><p>Solver parity (S3 transient pump suite, 5°–60°): total pressure rise, rotor torque, outer corrections (20→6), and step wall time. Plotted single run: 3.39× speedup; production 3-pair median: 3.67×.</p></section>
-<section id="validation-natural-convection-profiles"><a class="plot-frame" href="validation-natural-convection-profiles.png"><img loading="lazy" src="validation-natural-convection-profiles.png" alt="Differentially heated cavity local Nusselt number and vertical velocity profiles"></a><div class="desc"><h2>Natural convection profiles</h2><nav><a href="validation-natural-convection-profiles.png">Full resolution</a></nav></div><p>48×48 stretched cavity (Pr = 0.71, MPI-4): local hot-wall Nu and mid-cavity vL/α at Ra = 10³, 10⁵, and 10⁶. Coupled vs. SIMPLE mean Nu relative difference ≤ 5.7e-7.</p></section>
-<section id="validation-nrel-cp-taps"><a class="plot-frame" href="validation-nrel-cp-taps.png"><img loading="lazy" src="validation-nrel-cp-taps.png" alt="NREL Phase VI chordwise pressure distributions sampled at 110 experimental tap locations"></a><div class="desc"><h2>NREL Phase VI chordwise Cp</h2><nav><a href="validation-nrel-cp-taps.png">Full resolution</a></nav></div><p>Numerical Cp sampled at 110 experimental tap locations across five radial stations (r/R = 30.0%–95.0%): PolyFlux steady MRF (Native B1), 360° sliding snapshot, and Fluent steady reference. Experimental Cp scatter is not overlaid.</p></section>
-<section id="validation-nrel-phase-sweeps"><a class="plot-frame" href="validation-nrel-phase-sweeps.png"><img loading="lazy" src="validation-nrel-phase-sweeps.png" alt="NREL Phase VI first 35-degree sliding-mesh outer-sweep sensitivity versus Fluent"></a><div class="desc"><h2>NREL Phase VI outer-sweep sensitivity</h2><nav><a href="validation-nrel-phase-sweeps.png">Full resolution</a></nav></div><p>All PolyFlux runs (S0, S1, S2b, S3) start from a common native MRF checkpoint (G1915). Fluent reference (A5) starts from its independently computed MRF field. At 35°, S1 yields 759.66 N·m vs. Fluent 766.40 N·m (−0.88%).</p></section>
-<footer><p>The graphics use saved PolyFlux solution fields, unmodified mesh exports, and archived verification curves. Download or clone the full repository to view all assets offline with zero external dependencies.</p><a href="#top">Back to top ↑</a></footer></main></html>
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-behavior:smooth}
+body{margin:0;background:#060e17;color:#eff7fb;font:16.5px/1.55 system-ui,-apple-system,sans-serif}
+main{max-width:1440px;margin:auto;padding:0 4vw 5rem}
+header,nav,.desc,.case-pills{display:flex;align-items:center;justify-content:space-between;gap:.9rem;flex-wrap:wrap}
+header{margin:1.8rem 0 1.4rem;border-bottom:1px solid #24384b;padding-bottom:1.1rem}
+h1{font-size:1.35rem;margin:0;letter-spacing:-.02em}
+span,a{color:#62e7d5}
+nav{font-size:.94rem}
+a{text-decoration:none}
+a:hover{text-decoration:underline}
+.case-pills{justify-content:flex-start;margin:0 0 2.2rem;padding:.9rem 1rem;background:#091724;border:1px solid #1d3244;border-radius:10px;gap:.55rem .9rem;font-size:.9rem}
+.case-pills strong{color:#9db5c7;font-weight:600;margin-right:.3rem}
+.group-title{margin:3.4rem 0 1.2rem;padding-bottom:.55rem;border-bottom:2px solid #24384b;font-size:clamp(1.6rem,3vw,2.25rem);color:#eff7fb;scroll-margin:1.4rem}
+.case-block{margin:2.2rem 0 3.4rem;padding:1.4rem 1.5rem 1.6rem;background:#081421;border:1px solid #1c3144;border-radius:12px;scroll-margin:1.4rem}
+.case-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid #1d3347;padding-bottom:.7rem;margin-bottom:1.3rem}
+.case-head h3{margin:0;font-size:clamp(1.25rem,2.2vw,1.7rem);color:#eff7fb;letter-spacing:-.02em}
+.case-meta{font-size:.88rem;color:#8cb3c7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.case-summary{margin:0 0 1.4rem;color:#aec2d2;max-width:92ch}
+figure{margin:0 0 2rem}
+figure:last-child{margin-bottom:0}
+video,img{width:100%;display:block;border-radius:8px;border:1px solid #1b3042}
+.plot-frame{background:#fff;padding:.75rem;border-radius:10px;display:block}
+.plot-frame img{border:none;border-radius:4px}
+.desc{margin:.65rem 0 .25rem}
+.desc h4{margin:0;font-size:1.08rem;color:#eff7fb}
+figure p{max-width:86ch;color:#aec2d2;margin:.3rem 0 0;font-size:.96rem}
+footer{border-top:1px solid #25394b;padding-top:1.1rem;margin-top:3rem;display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+footer p{font-size:.9rem;color:#9ab1c2;max-width:88ch;margin:0}
+video:focus-visible,a:focus-visible{outline:2px solid #5affd9}
+</style>
+</head>
+<body>
+<main id="top">
+<header>
+  <h1><span>/// PolyFlux</span> &nbsp; Offline Technical Gallery (v13.4)</h1>
+  <nav>
+    <a href="#rotating-machinery">Rotating Machinery</a>
+    <a href="#heat-transfer">Heat Transfer &amp; CHT</a>
+    <a href="#external-aerodynamics">External Aerodynamics</a>
+    <a href="#fundamental-benchmarks">Fundamental Benchmarks</a>
+    <a href="#preconditioner-scaling">CPR-AMG Scaling</a>
+    <a href="../README.md">README</a>
+    <a href="../README_zh.md">简体中文</a>
+  </nav>
+</header>
+
+<div class="case-pills" aria-label="Case jump links">
+  <strong>Jump to case:</strong>
+  <a href="#case-nrel">NREL Phase VI</a>
+  <a href="#case-pump">Centrifugal Pump</a>
+  <a href="#case-heatsink">Microchannel Heat Sink</a>
+  <a href="#case-dual-chip">Dual-Chip Package</a>
+  <a href="#case-contact">Thermal Contact</a>
+  <a href="#case-mixed">Mixed Convection CHT</a>
+  <a href="#case-naca">NACA 0012</a>
+  <a href="#case-flat-plate">NASA 2DZP Flat Plate</a>
+  <a href="#case-cavity-nat">Heated Cavity</a>
+  <a href="#case-cavity-lid">Lid-Driven Cavity</a>
+  <a href="#case-annulus">Rotating Annulus</a>
+</div>
+
+<h2 class="group-title" id="rotating-machinery">Rotating Machinery</h2>
+
+<article class="case-block" id="case-nrel">
+  <div class="case-head">
+    <h3>NREL Phase VI Wind Turbine</h3>
+    <span class="case-meta">1,648,601 cells (Fluent Meshing) · 3 AMI · 7 m/s · ~72 rpm</span>
+  </div>
+  <p class="case-summary">Unsteady rigid-body sliding-mesh and steady MRF comparison across one full revolution (72 steps, 5°/step, GCL = 7.87e-16). Instantaneous 35° phase sensitivity vs. Fluent is reported separately from first-revolution mean loads vs. experimental steady measurements.</p>
+
+  <figure id="wind-turbine">
+    <video src="rotor-loads.mp4" poster="wind-turbine.png" controls loop playsinline muted preload="none" aria-label="Wind turbine loads"></video>
+    <div class="desc"><h4>Full-revolution sliding-mesh animation &amp; recorded aerodynamic loads</h4><nav><a href="wind-turbine.png">Full resolution PNG</a><a href="rotor-loads.mp4">MP4</a><a href="rotor-loads.webp">WebP Loop</a></nav></div>
+    <p>Thrust and torque plot the recorded 72-step simulation history at 7 m/s inflow; the two blades display the 360° pressure snapshot throughout the rotation.</p>
+  </figure>
+
+  <figure id="rotor-wake">
+    <a href="rotor-wake.png"><img loading="lazy" src="rotor-wake.png" alt="Comparison of steady MRF and 360-degree sliding-mesh axial velocity wake"></a>
+    <div class="desc"><h4>Steady MRF vs. 360° sliding-mesh axial velocity wake</h4><nav><a href="rotor-wake.png">Full resolution</a></nav></div>
+    <p>Both vertical sections share the same axial velocity scale: steady rotating-frame MRF (left) versus sliding-mesh result after one full revolution (right).</p>
+  </figure>
+
+  <figure id="mesh-wind-turbine-domain">
+    <a href="mesh-wind-turbine-domain.png"><img loading="lazy" src="mesh-wind-turbine-domain.png" alt="NREL Phase VI computational domain and exploded three-AMI rotor interfaces"></a>
+    <div class="desc"><h4>Computational domain &amp; exploded three-AMI rotor interfaces</h4><nav><a href="mesh-wind-turbine-domain.png">Full resolution</a></nav></div>
+    <p>Mesh generated in ANSYS Fluent Meshing Watertight Geometry workflow (1,648,601 cells). Rotor-side AMI face counts: front 3,355, cylinder 3,401, and rear 3,379.</p>
+  </figure>
+
+  <figure id="mesh-wind-turbine-blade">
+    <a href="mesh-wind-turbine-blade.png"><img loading="lazy" src="mesh-wind-turbine-blade.png" alt="NREL Phase VI blade surface mesh, five radial tap stations, and near-wall section zoom"></a>
+    <div class="desc"><h4>Rotor blade surface mesh, five radial tap stations &amp; near-wall section zoom</h4><nav><a href="mesh-wind-turbine-blade.png">Full resolution</a></nav></div>
+    <p>Blade surface mesh highlighting the five radial stations (30.0%, 46.6%, 63.3%, 80.0%, 95.0%) and leading-edge volume mesh zoom at r = 3.185 m.</p>
+  </figure>
+
+  <figure id="mesh-wind-turbine-pressure-stations">
+    <a href="mesh-wind-turbine-pressure-stations.png"><img loading="lazy" src="mesh-wind-turbine-pressure-stations.png" alt="NREL Phase VI five radial blade sections with 110 pressure-tap locations"></a>
+    <div class="desc"><h4>Five radial blade sections with 110 experimental pressure-tap locations</h4><nav><a href="mesh-wind-turbine-pressure-stations.png">Full resolution</a></nav></div>
+    <p>All five radial sections rotated to local chord coordinates showing the 110 NREL Table B-1 pressure-tap extraction locations (22 per station).</p>
+  </figure>
+
+  <figure id="validation-nrel-cp-taps">
+    <a class="plot-frame" href="validation-nrel-cp-taps.png"><img loading="lazy" src="validation-nrel-cp-taps.png" alt="NREL Phase VI chordwise pressure distributions sampled at 110 experimental tap locations"></a>
+    <div class="desc"><h4>Chordwise Cp sampled at 110 tap coordinates (PolyFlux MRF, 360° sliding, Fluent MRF)</h4><nav><a href="validation-nrel-cp-taps.png">Full resolution</a></nav></div>
+    <p>Three numerical pressure distributions sampled at experimental tap coordinates across r/R = 30.0%–95.0%. Experimental Cp scatter is not overlaid.</p>
+  </figure>
+
+  <figure id="validation-nrel-phase-sweeps">
+    <a class="plot-frame" href="validation-nrel-phase-sweeps.png"><img loading="lazy" src="validation-nrel-phase-sweeps.png" alt="NREL Phase VI first 35-degree sliding-mesh outer-sweep sensitivity versus Fluent"></a>
+    <div class="desc"><h4>First 35° sliding-mesh outer-sweep sensitivity vs. Fluent</h4><nav><a href="validation-nrel-phase-sweeps.png">Full resolution</a></nav></div>
+    <p>All PolyFlux runs (S0, S1, S2b, S3) start from a common native MRF checkpoint (G1915); Fluent reference (A5) starts from its independent MRF field. At 35°, 60 sweeps (S1) yields 759.66 N·m vs. Fluent 766.40 N·m (−0.88%).</p>
+  </figure>
+</article>
+
+<article class="case-block" id="case-pump">
+  <div class="case-head">
+    <h3>Centrifugal Pump</h3>
+    <span class="case-meta">144,227 polyhedral cells (PolyPrism) · Cylindrical AMI · 1,450 rpm · MPI-8</span>
+  </div>
+  <p class="case-summary">Industrial impeller-volute centrifugal pump generated by PolyPrism (78,650 impeller + 65,577 volute cells, non-conformal cylindrical AMI at R = 143.85 mm). Distinct from the 259k extreme-pressure pump listed under Known Boundaries.</p>
+
+  <figure id="mesh-centrifugal-pump">
+    <a href="mesh-centrifugal-pump.png"><img loading="lazy" src="mesh-centrifugal-pump.png" alt="Centrifugal pump 3D fluid envelope, impeller/volute zones, and AMI mesh section"></a>
+    <div class="desc"><h4>3D fluid envelope, impeller/volute zones &amp; AMI mesh section</h4><nav><a href="mesh-centrifugal-pump.png">Full resolution</a></nav></div>
+    <p>PolyPrism polyhedral mesh showing 3D casing envelope, rotating/stationary zone split, and axial section through the impeller passages.</p>
+  </figure>
+
+  <figure id="mesh-centrifugal-pump-interface">
+    <a href="mesh-centrifugal-pump-interface.png"><img loading="lazy" src="mesh-centrifugal-pump-interface.png" alt="Centrifugal pump unwrapped cylindrical AMI interface mesh superposition"></a>
+    <div class="desc"><h4>Unwrapped cylindrical AMI non-conformal mesh superposition</h4><nav><a href="mesh-centrifugal-pump-interface.png">Full resolution</a></nav></div>
+    <p>Superposition of 2,443 impeller-side and 2,802 volute-side non-conformal polyhedral faces meeting at radius 143.85 mm.</p>
+  </figure>
+
+  <figure id="field-centrifugal-pump">
+    <a href="field-centrifugal-pump.png"><img loading="lazy" src="field-centrifugal-pump.png" alt="Centrifugal pump converged steady MRF pressure, absolute/relative velocity, and AMI continuity fields"></a>
+    <div class="desc"><h4>Converged steady MRF pressure, absolute/relative velocity &amp; AMI continuity</h4><nav><a href="field-centrifugal-pump.png">Full resolution</a></nav></div>
+    <p>Mid-impeller axial cut (x = 9 mm) from converged steady MRF checkpoint (gen 769): static gauge pressure (kPa), absolute |U| with streamlines, impeller-frame relative |W|, and discrete cell-center continuity across R = 143.85 mm.</p>
+  </figure>
+
+  <figure id="validation-pump-sliding">
+    <a class="plot-frame" href="validation-pump-sliding.png"><img loading="lazy" src="validation-pump-sliding.png" alt="Centrifugal pump sliding-mesh transient comparison between PIMPLE and 4x4 block coupling"></a>
+    <div class="desc"><h4>Transient sliding-mesh parity: PIMPLE vs. 4×4 block coupling (5°–60°)</h4><nav><a href="validation-pump-sliding.png">Full resolution</a></nav></div>
+    <p>Total pressure rise, rotor torque, outer corrections (20→6), and step wall time. Plotted single run: 3.39× speedup; production 3-pair median: 3.67× (dPt = 0.085%, torque = 0.325%, AMI = 3.55e-15 kg/s).</p>
+  </figure>
+</article>
+
+<h2 class="group-title" id="heat-transfer">Heat Transfer &amp; Electronics Cooling</h2>
+
+<article class="case-block" id="case-heatsink">
+  <div class="case-head">
+    <h3>Liquid-Cooled Microchannel Heat Sink</h3>
+    <span class="case-meta">1,586,921 conformal hex cells (PolyPrism) · k-ω SST · MPI-16 · 3.03× speedup</span>
+  </div>
+  <p class="case-summary">Multi-region conformal CHT heat sink (1,176,678 coolant + 410,243 aluminum, 40,783 matched interface faces, 250 kW/m² base flux). Converges in 279 steps (1,861 s vs. 5,630 s segregated SIMPLE, 1.25× RSS, interface imbalance 3.29e-15) with full Fluent 22.1 cross-check.</p>
+
+  <figure id="polyflux-cover">
+    <video src="coolant-paths.mp4" poster="polyflux-cover.png" controls loop playsinline muted preload="none" aria-label="Liquid cooling 3D streamlines"></video>
+    <div class="desc"><h4>3D coolant streamlines &amp; solid temperature field</h4><nav><a href="polyflux-cover.png">Full resolution PNG</a><a href="coolant-paths.mp4">MP4</a><a href="coolant-paths.webp">WebP Loop</a></nav></div>
+    <p>Follows 88 inlet seeds integrated through the steady coolant velocity field (1/20× simulated speed); aluminum base and fins are shaded by temperature.</p>
+  </figure>
+
+  <figure id="liquid-cooling">
+    <video src="cooling-scan.mp4" poster="liquid-cooling.png" controls loop playsinline muted preload="none" aria-label="Inside the heat sink scan"></video>
+    <div class="desc"><h4>Streamwise cross-section scan (120 mm length)</h4><nav><a href="liquid-cooling.png">Full resolution PNG</a><a href="cooling-scan.mp4">MP4</a><a href="cooling-scan.webp">WebP Loop</a></nav></div>
+    <p>Sweeps 120 mm through the steady solution, pairing solid/fluid temperatures with coolant velocity magnitude (solid regions masked in grey).</p>
+  </figure>
+
+  <figure id="mesh-microchannel-heat-sink">
+    <a href="mesh-microchannel-heat-sink.png"><img loading="lazy" src="mesh-microchannel-heat-sink.png" alt="Liquid-cooled microchannel heat sink geometry and conformal hexahedral mesh"></a>
+    <div class="desc"><h4>Geometry &amp; conformal orthogonal hexahedral mesh (PolyPrism)</h4><nav><a href="mesh-microchannel-heat-sink.png">Full resolution</a></nav></div>
+    <p>1,176,678 coolant and 410,243 aluminum hexahedral cells sharing 40,783 conformal fluid-solid interface faces.</p>
+  </figure>
+</article>
+
+<article class="case-block" id="case-dual-chip">
+  <div class="case-head">
+    <h3>Multi-Region Dual-Chip Package</h3>
+    <span class="case-meta">3,456 conformal hex cells · 5 regions · 24 × 4.5 × 4.0 mm</span>
+  </div>
+  <p class="case-summary">Five-region electronics package coupling coolant flow, heat spreader, encapsulant, and two heat-generating chips (55 and 32 kW/m²), reaching peak chip temperatures of 320.49 K and 319.65 K.</p>
+
+  <figure id="mesh-dual-chip">
+    <a href="mesh-dual-chip.png"><img loading="lazy" src="mesh-dual-chip.png" alt="Five-region dual-chip package exploded/assembled conformal hexahedral mesh and cross-section"></a>
+    <div class="desc"><h4>Five-region conformal hexahedral mesh &amp; stack cross-section</h4><nav><a href="mesh-dual-chip.png">Full resolution</a></nav></div>
+    <p>Exploded and assembled 3D stack (24 × 4.5 × 4.0 mm) with mid-depth XY cross-section (z = 2.0 mm) and 1:1 conformal fluid-spreader-chip interface zoom.</p>
+  </figure>
+
+  <figure id="dual-chip">
+    <a href="dual-chip.png"><img loading="lazy" src="dual-chip.png" alt="Exploded view of a five-region dual-chip package"></a>
+    <div class="desc"><h4>Exploded five-region thermal field</h4><nav><a href="dual-chip.png">Full resolution</a></nav></div>
+    <p>Exploded view separating both chips, encapsulant, heat spreader, and coolant channel while preserving exact geometry in the section cut.</p>
+  </figure>
+</article>
+
+<article class="case-block" id="case-contact">
+  <div class="case-head">
+    <h3>Solid-Solid Thermal Contact Resistance</h3>
+    <span class="case-meta">Three-region cold plate (PolyPrism) · R″ = 0 vs. 2×10⁻⁴ m²·K/W</span>
+  </div>
+  <p class="case-summary">Conformal three-region cold plate (water over aluminum and copper) verifying finite interfacial contact resistance. Wall temperature jump increases from 0.00 K to 5.32 K while Al→Cu heat transfer drops from 32.21 W to 3.19 W (flux imbalance ≤ 3.64e-16).</p>
+
+  <figure id="thermal-contact">
+    <a href="thermal-contact.png"><img loading="lazy" src="thermal-contact.png" alt="Solid-solid thermal contact resistance comparison"></a>
+    <div class="desc"><h4>3D thermal field: ideal contact vs. finite contact resistance</h4><nav><a href="thermal-contact.png">Full resolution</a></nav></div>
+    <p>Direct visual comparison showing continuous conduction at R″ = 0 (left) versus the 5.32 K interfacial temperature discontinuity at R″ = 2×10⁻⁴ m²·K/W (right).</p>
+  </figure>
+
+  <figure id="validation-thermal-contact-profile">
+    <a href="validation-thermal-contact-profile.png"><img loading="lazy" src="validation-thermal-contact-profile.png" alt="Solid-solid thermal contact interface mesh, discrete normal temperature profile, and heat conservation summary"></a>
+    <div class="desc"><h4>Contact interface mesh, discrete normal profile &amp; flux conservation</h4><nav><a href="validation-thermal-contact-profile.png">Full resolution</a></nav></div>
+    <p>Discrete cell-center temperatures sampled across x = 20 mm without cross-material interpolation, paired with zoomed interface mesh edges and signed heat-flux balance.</p>
+  </figure>
+</article>
+
+<article class="case-block" id="case-mixed">
+  <div class="case-head">
+    <h3>Mixed-Convection CHT Channel</h3>
+    <span class="case-meta">1,920 conformal cells (1,600 fluid + 320 solid) · Ri = 1 · 1.31× speedup</span>
+  </div>
+  <p class="case-summary">Two-region heated channel coupling Boussinesq buoyancy in the fluid domain (0.572 m/s inlet at 300 K) with lower solid conduction heated by convection at 310 K.</p>
+
+  <figure id="mesh-mixed-convection">
+    <a href="mesh-mixed-convection.png"><img loading="lazy" src="mesh-mixed-convection.png" alt="Mixed-convection CHT channel domain, boundary conditions, and conformal mesh zoom"></a>
+    <div class="desc"><h4>Computational domain, boundary conditions &amp; conformal mesh</h4><nav><a href="mesh-mixed-convection.png">Full resolution</a></nav></div>
+    <p>Domain schematic with inlet/outlet/thermal BCs, gravity vector, full 80 × 24 structured mesh, and 1:1 matched fluid-solid interface zoom.</p>
+  </figure>
+
+  <figure id="mixed-convection">
+    <a href="mixed-convection.png"><img loading="lazy" src="mixed-convection.png" alt="Mixed-convection conjugate heat transfer channel"></a>
+    <div class="desc"><h4>Coupled thermal field &amp; developing velocity profile</h4><nav><a href="mixed-convection.png">Full resolution</a></nav></div>
+    <p>Steady Boussinesq CHT solution showing thermal boundary-layer growth across the fluid-solid interface and developing channel velocity.</p>
+  </figure>
+</article>
+
+<h2 class="group-title" id="external-aerodynamics">External Aerodynamics</h2>
+
+<article class="case-block" id="case-naca">
+  <div class="case-head">
+    <h3>NACA 0012 Airfoil</h3>
+    <span class="case-meta">28,896 cells/grid (NASA TMR 2DN00) · α = 10° · Re = 6.0×10⁶ · MPI-4</span>
+  </div>
+  <p class="case-summary">Fixed-cell-count near-wall spacing study comparing fine G1 (computed y+ = 0.94) and coarse G3 (computed y+ = 46.52) with k-ω SST Automatic wall treatment. Cold-start research-gate speedups reach 3.44× (G1) and 7.76× (G3), with matched-residual Cm difference 0.00778%.</p>
+
+  <figure id="mesh-naca-0012-domain">
+    <a href="mesh-naca-0012-domain.png"><img loading="lazy" src="mesh-naca-0012-domain.png" alt="NACA 0012 farfield C-grid, wake topology, and leading/trailing-edge mesh"></a>
+    <div class="desc"><h4>Farfield C-grid domain, wake topology &amp; leading/trailing-edge mesh</h4><nav><a href="mesh-naca-0012-domain.png">Full resolution</a></nav></div>
+    <p>Structured 2D C-grid derived from public NASA TMR 2DN00 geometry (28,896 cells per grid).</p>
+  </figure>
+
+  <figure id="mesh-naca-0012-wall-spacing">
+    <a href="mesh-naca-0012-wall-spacing.png"><img loading="lazy" src="mesh-naca-0012-wall-spacing.png" alt="NACA 0012 fine versus coarse near-wall spacing comparison"></a>
+    <div class="desc"><h4>Matched-scale near-wall spacing comparison (G1 vs. G3)</h4><nav><a href="mesh-naca-0012-wall-spacing.png">Full resolution</a></nav></div>
+    <p>Direct leading-edge comparison at fixed cell count: nominal y+ ~ 1 (computed 0.94) versus nominal y+ ~ 50 (computed 46.52) at α = 10°.</p>
+  </figure>
+
+  <figure id="field-naca-0012">
+    <a href="field-naca-0012.png"><img loading="lazy" src="field-naca-0012.png" alt="NACA 0012 converged Cp field, velocity streamlines, leading/trailing-edge zooms, and G1 vs G3 surface Cp and y+"></a>
+    <div class="desc"><h4>Converged Cp field, velocity streamlines &amp; G1 vs. G3 surface profiles</h4><nav><a href="field-naca-0012.png">Full resolution</a></nav></div>
+    <p>Pressure coefficient Cp, normalized velocity |U|/U∞ with streamlines, leading-edge stagnation &amp; trailing-edge wake zooms, and G1/G3 surface Cp and y+ curves.</p>
+  </figure>
+
+  <figure id="validation-naca0012-loads">
+    <a class="plot-frame" href="validation-naca0012-loads.png"><img loading="lazy" src="validation-naca0012-loads.png" alt="NACA 0012 10-degree lift, drag, and moment convergence"></a>
+    <div class="desc"><h4>Cold-start Cl, Cd &amp; Cm load convergence (SIMPLE vs. P1 vs. P2)</h4><nav><a href="validation-naca0012-loads.png">Full resolution</a></nav></div>
+    <p>Iterative trajectories on fine (G1) and coarse (G3) grids comparing segregated SIMPLE, Block-DILU (P1), and CPR + Block-DILU (P2).</p>
+  </figure>
+</article>
+
+<article class="case-block" id="case-flat-plate">
+  <div class="case-head">
+    <h3>NASA TMR 2DZP Turbulent Flat Plate</h3>
+    <span class="case-meta">8,704 cells/grid (NASA TMR 2DZP) · Re/L = 5.0×10⁶ · MPI-1 · 4.58× / 2.94×</span>
+  </div>
+  <p class="case-summary">Zero-pressure-gradient turbulent boundary layer on two fixed-cell-count grids (G2 first-layer 0.12 mm, computed y+ = 11.23; G4 first-layer 1.50 mm, computed y+ = 141.08). Production steadyCoupled matches SIMPLE Cf/Cd/y+ within ≤ 3.84e-7 (MPI-1).</p>
+
+  <figure id="mesh-flat-plate">
+    <a href="mesh-flat-plate.png"><img loading="lazy" src="mesh-flat-plate.png" alt="NASA TMR 2DZP flat plate boundary conditions and near-wall mesh spacing"></a>
+    <div class="desc"><h4>Computational domain, boundary conditions &amp; near-wall mesh spacing</h4><nav><a href="mesh-flat-plate.png">Full resolution</a></nav></div>
+    <p>Derived NASA TMR 2DZP setup (8,704 cells; top boundary pressureOutlet p = 0) comparing G2 (0.12 mm) and G4 (1.50 mm) first-layer wall spacing.</p>
+  </figure>
+
+  <figure id="field-flat-plate">
+    <a href="field-flat-plate.png"><img loading="lazy" src="field-flat-plate.png" alt="NASA TMR 2DZP developing boundary layer, near-wall zoom, streamwise velocity profiles, and law-of-the-wall comparison"></a>
+    <div class="desc"><h4>Developing turbulent boundary-layer field, velocity profiles &amp; law of the wall</h4><nav><a href="field-flat-plate.png">Full resolution</a></nav></div>
+    <p>Converged G2 boundary-layer velocity field (vertically magnified for clarity), near-wall zoom around x = 0.97 m, four streamwise profiles, and u+ vs. y+ at Reθ ≈ 10,040.</p>
+  </figure>
+
+  <figure id="validation-flat-plate-cf">
+    <a class="plot-frame" href="validation-flat-plate-cf.png"><img loading="lazy" src="validation-flat-plate-cf.png" alt="Streamwise Cf distribution and Cd convergence history on the turbulent flat plate"></a>
+    <div class="desc"><h4>Streamwise Cf distribution &amp; iterative Cd convergence (MPI-1)</h4><nav><a href="validation-flat-plate-cf.png">Full resolution</a></nav></div>
+    <p>Cf × 1000 vs. x (m) and Cd × 1000 vs. outer iteration on G2/G4. Prototype P1/P2 max relative diff ≤ 3.922e-7; production steadyCoupled ≤ 3.838e-7.</p>
+  </figure>
+</article>
+
+<h2 class="group-title" id="fundamental-benchmarks">Fundamental CFD Benchmarks</h2>
+
+<article class="case-block" id="case-cavity-nat">
+  <div class="case-head">
+    <h3>Differentially Heated Cavity</h3>
+    <span class="case-meta">48×48 &amp; 96×96 stretched grids · Pr = 0.71 · Ra = 10³–10⁶ · Nu = 8.8334 (+0.186%)</span>
+  </div>
+  <p class="case-summary">Buoyancy-driven natural convection verifying solver parity across Ra = 10³–10⁶ (mean Nu relative diff ≤ 5.7e-7 on 48×48) and external accuracy against de Vahl Davis at Ra = 10⁶ (Nu = 8.8334 vs. 8.817 on 96×96, 2.50× / 1.79× coupled speedup).</p>
+
+  <figure id="mesh-natural-convection">
+    <a href="mesh-natural-convection.png"><img loading="lazy" src="mesh-natural-convection.png" alt="Differentially heated cavity physical setup, sampling locations, and 48x48 / 96x96 stretched grids"></a>
+    <div class="desc"><h4>Physical setup, sampling lines &amp; stretched cavity grids</h4><nav><a href="mesh-natural-convection.png">Full resolution</a></nav></div>
+    <p>Boussinesq thermal/velocity boundary conditions, Nu and centerline sampling lines, 48×48 grid (2,304 cells), and 96×96 grid (9,216 cells) with hot-wall corner zoom.</p>
+  </figure>
+
+  <figure id="natural-convection">
+    <video src="buoyant-flow.mp4" poster="natural-convection.png" controls loop playsinline muted preload="none" aria-label="Buoyant circulation"></video>
+    <div class="desc"><h4>Buoyancy-driven circulation animation (Ra = 10⁶)</h4><nav><a href="natural-convection.png">Full resolution PNG</a><a href="buoyant-flow.mp4">MP4</a><a href="buoyant-flow.webp">WebP Loop</a></nav></div>
+    <p>Cavity heated from the left wall (Nu = 8.8334 on 96×96); moving tracers follow the steady velocity field at 8× simulated speed.</p>
+  </figure>
+
+  <figure id="validation-natural-convection-profiles">
+    <a class="plot-frame" href="validation-natural-convection-profiles.png"><img loading="lazy" src="validation-natural-convection-profiles.png" alt="Differentially heated cavity local Nusselt number and vertical velocity profiles"></a>
+    <div class="desc"><h4>Local hot-wall Nu &amp; mid-cavity vertical velocity profiles (Ra = 10³–10⁶)</h4><nav><a href="validation-natural-convection-profiles.png">Full resolution</a></nav></div>
+    <p>48×48 stretched cavity (Pr = 0.71, MPI-4) comparing coupled and SIMPLE local hot-wall Nu(y/H) and mid-cavity vL/α profiles across three Rayleigh numbers.</p>
+  </figure>
+</article>
+
+<article class="case-block" id="case-cavity-lid">
+  <div class="case-head">
+    <h3>Lid-Driven Cavity (Re = 1,000)</h3>
+    <span class="case-meta">8×8 to 64×64 Cartesian · Fixed-point diff &lt; 1.88e-10 · 2.39× steady / 2.13× transient</span>
+  </div>
+  <p class="case-summary">Laminar square-cavity fixed-point parity benchmark and Cartesian refinement ladder used for MPI-4 CPR-AMG preconditioner scaling.</p>
+
+  <figure id="field-lid-driven-cavity">
+    <a href="field-lid-driven-cavity.png"><img loading="lazy" src="field-lid-driven-cavity.png" alt="Lid-driven cavity Cartesian refinement ladder, converged Re=1000 velocity streamlines, and centerline velocity profiles"></a>
+    <div class="desc"><h4>Refinement ladder, converged Re = 1,000 velocity streamlines &amp; centerline profiles</h4><nav><a href="field-lid-driven-cavity.png">Full resolution</a></nav></div>
+    <p>8×8–64×64 grid ladder, converged Re = 1,000 velocity magnitude and vortex streamlines (gen 297, exit 0), and vertical/horizontal centerline velocity profiles.</p>
+  </figure>
+</article>
+
+<article class="case-block" id="case-annulus">
+  <div class="case-head">
+    <h3>Rotating Annulus (Sliding-Mesh Temporal Order)</h3>
+    <span class="case-meta">76 cells (32 rotating + 44 stationary) · Cylindrical AMI · ω = 1.0 rad/s · MPI-4</span>
+  </div>
+  <p class="case-summary">Concentric sliding-mesh annulus verifying dynamic GCL (≤ 3.29e-15), freestream preservation (≤ 4.14e-14 m/s), first-order Euler (1.010/1.005), and second-order BDF2 (1.939/2.005) convergence.</p>
+
+  <figure id="mesh-rotating-annulus">
+    <a href="mesh-rotating-annulus.png"><img loading="lazy" src="mesh-rotating-annulus.png" alt="Rotating annulus concentric mesh, non-conformal cylindrical AMI zoom, and temporal verification protocol"></a>
+    <div class="desc"><h4>Concentric annulus mesh, non-conformal cylindrical AMI &amp; verification protocol</h4><nav><a href="mesh-rotating-annulus.png">Full resolution</a></nav></div>
+    <p>Rotating inner zone (GID 1–32 RMS sampling region), stationary outer zone (GID 33–76), non-conformal cylindrical AMI at R = 1.00 m, and measured convergence summary.</p>
+  </figure>
+
+  <figure id="validation-temporal-order">
+    <a class="plot-frame" href="validation-temporal-order.png"><img loading="lazy" src="validation-temporal-order.png" alt="Euler and BDF2 temporal refinement on a rotating annulus"></a>
+    <div class="desc"><h4>Euler &amp; BDF2 temporal refinement curves (PIMPLE vs. 4×4 block)</h4><nav><a href="validation-temporal-order.png">Full resolution</a></nav></div>
+    <p>Volume-weighted rotor velocity RMS error across dt = 0.04, 0.02, 0.01 s against dt = 0.0025 s reference trajectories; segregated and block errors agree within 2e-10 m/s.</p>
+  </figure>
+</article>
+
+<h2 class="group-title" id="preconditioner-scaling">Preconditioner Scaling</h2>
+
+<article class="case-block" id="case-cpr-amg">
+  <div class="case-head">
+    <h3>CPR-AMG vs. Block-DILU Mesh-Refinement Scaling</h3>
+    <span class="case-meta">Driven-cavity ladder 8×8 → 64×64 · MPI-4 · Relative tolerance 1e-6</span>
+  </div>
+  <figure id="validation-cpr-amg-scaling">
+    <a class="plot-frame" href="validation-cpr-amg-scaling.png"><img loading="lazy" src="validation-cpr-amg-scaling.png" alt="CPR-AMG vs. Block-DILU scaling under mesh refinement on MPI-4"></a>
+    <div class="desc"><h4>Mean FGMRES iterations under mesh refinement (P2 vs. P1)</h4><nav><a href="validation-cpr-amg-scaling.png">Full resolution</a></nav></div>
+    <p>P2 (CPR-AMG + Block-DILU) maintains 13.2–19.8 mean FGMRES iterations from 8×8 to 64×64, whereas P1 (Block-DILU alone) saturates the 120-iteration cap on 64×64.</p>
+  </figure>
+</article>
+
+<footer>
+  <p><strong>Data provenance:</strong> Geometry/mesh plates are rendered directly from unmodified mesh exports; physical-field figures and animations use saved PolyFlux solution fields (vertex-interpolated on shaded 3D surfaces, within-material interpolated on section plots, discrete cell-center values without cross-material blending on the solid-solid thermal contact normal profile, and streamlines/tracers integrated from saved velocities); quantitative plots come directly from archived verification records. All assets load offline with zero external dependencies.</p>
+  <a href="#top">Back to top ↑</a>
+</footer>
+</main>
+</body>
+</html>
