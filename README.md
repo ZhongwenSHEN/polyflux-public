@@ -2,7 +2,7 @@
 
 # PolyFlux
 
-**Independently Developed C++20 / MPI Distributed Polyhedral FVM CFD Solver**
+**Independently Developed C++20 / MPI Distributed Polyhedral Finite-Volume CFD Solver**
 
 [English](README.md) · [简体中文](README_zh.md)
 
@@ -10,12 +10,12 @@
 [![Kernel](https://img.shields.io/badge/kernel-C%2B%2B20%20%2F%20MPI-0f766e.svg)](docs/architecture.md)
 [![Method](https://img.shields.io/badge/method-Polyhedral%20FVM-0f766e.svg)](docs/architecture.md)
 [![Tests](https://img.shields.io/badge/CTest-233%2F233%20passed-16a34a.svg)](docs/benchmarks.md)
-[![Release](https://img.shields.io/badge/release-v13.4-64748b.svg)](docs/benchmarks.md)
+[![Version](https://img.shields.io/badge/version-v13.4-64748b.svg)](docs/benchmarks.md)
 [![Core Solver](https://img.shields.io/badge/core%20solver-proprietary%20(closed--source)-334155.svg)](#known-boundaries)
 
 </div>
 
-> **Public Technical Showcase** — This repository publishes **PolyFlux's** (`v13.4`) architecture overview, engineering benchmarks, and verified simulation gallery (~78.4k lines of core C++20, 46 self-contained public headers, 38 static libraries, 233/233 CTest passing under `-Wall -Wextra -Werror`). Core solver source code and pre-built packaging remain closed-source and are not published in this repository.
+> **Public Technical Showcase** — This repository presents the architecture, numerical methods, engineering benchmarks, and simulation gallery of **PolyFlux v13.4**. The solver core is proprietary. Neither the source code nor pre-built binaries are distributed through this repository.
 
 ---
 
@@ -53,7 +53,7 @@ flowchart LR
     L8 --> L11["L11-L12<br/>XF/CFF Import,<br/>AMI/Sliding, 4x4 BSR<br/>CPR-AMG & FGMRES"]
 ```
 
-Detailed layering, block-coupled solver workflow, contact conductance equations, and checkpoint invariants are documented in [`docs/architecture.md`](docs/architecture.md).
+The `v13.4` codebase comprises ~78.4k lines of core C++20 organized into 46 self-contained public headers and 38 static libraries, with 233/233 CTest passing under `-Wall -Wextra -Werror`. Detailed layering, block-coupled solver workflow, contact conductance equations, and checkpoint invariants are documented in [`docs/architecture.md`](docs/architecture.md).
 
 ---
 

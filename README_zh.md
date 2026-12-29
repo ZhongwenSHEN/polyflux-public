@@ -10,12 +10,12 @@
 [![Kernel](https://img.shields.io/badge/kernel-C%2B%2B20%20%2F%20MPI-0f766e.svg)](docs/architecture.md)
 [![Method](https://img.shields.io/badge/method-Polyhedral%20FVM-0f766e.svg)](docs/architecture.md)
 [![Tests](https://img.shields.io/badge/CTest-233%2F233%20passed-16a34a.svg)](docs/benchmarks.md)
-[![Release](https://img.shields.io/badge/release-v13.4-64748b.svg)](docs/benchmarks.md)
+[![Version](https://img.shields.io/badge/version-v13.4-64748b.svg)](docs/benchmarks.md)
 [![Core Solver](https://img.shields.io/badge/core%20solver-proprietary%20(closed--source)-334155.svg)](#已知边界)
 
 </div>
 
-> **公开技术展示仓库** — 本仓库展示 **PolyFlux**（`v13.4`）的整体架构、工程实测基准与真实计算结果图集（核心 C++20 约 78,400 行、46 份自包含公开头文件、38 个静态库、`-Wall -Wextra -Werror` 下 233/233 CTest 通过）。核心求解器源码与预编译分发包保持闭源，尚未在本仓库发布。
+> **公开技术展示仓库** — 本仓库展示 **PolyFlux v13.4** 的整体架构、数值方法、工程实测基准与仿真结果图集。核心求解器保持闭源，本仓库暂不分发源码与预编译二进制包。
 
 ---
 
@@ -53,7 +53,7 @@ flowchart LR
     L8 --> L11["L11-L12<br/>XF/CFF 导入、<br/>AMI/滑移、4x4 BSR<br/>CPR-AMG & FGMRES"]
 ```
 
-各层职责、块耦合求解流程、接触热导公式与检查点契约见 [`docs/architecture.md`](docs/architecture.md)。
+`v13.4` 核心代码约 78,400 行 C++20，划分为 46 份自包含公开头文件与 38 个静态库，并在 `-Wall -Wextra -Werror` 严格编译下通过 233/233 项 CTest。各层职责、块耦合求解流程、接触热导公式与检查点契约见 [`docs/architecture.md`](docs/architecture.md)。
 
 ---
 
