@@ -139,15 +139,15 @@ video:focus-visible,a:focus-visible{outline:2px solid #5affd9}
   </figure>
 
   <figure id="field-centrifugal-pump">
-    <a href="field-centrifugal-pump.png"><img loading="lazy" src="field-centrifugal-pump.png" alt="Centrifugal pump converged steady MRF pressure, absolute/relative velocity, and AMI continuity fields"></a>
-    <div class="desc"><h4>Converged steady MRF pressure, absolute/relative velocity &amp; AMI continuity</h4><nav><a href="field-centrifugal-pump.png">Full resolution</a></nav></div>
-    <p>Mid-impeller axial cut (x = 9 mm) from converged steady MRF checkpoint (gen 769): static gauge pressure (kPa), absolute |U| with streamlines, impeller-frame relative |W|, and discrete cell-center continuity across R = 143.85 mm.</p>
+    <a href="field-centrifugal-pump.png"><img loading="lazy" src="field-centrifugal-pump.png" alt="Centrifugal pump steady MRF pressure, absolute/relative velocity, and cell-centered pressure and velocity distributions across the non-conformal cylindrical AMI interface"></a>
+    <div class="desc"><h4>Steady MRF pressure, absolute/relative velocity &amp; cell-centered distributions across AMI</h4><nav><a href="field-centrifugal-pump.png">Full resolution</a></nav></div>
+    <p>Mid-impeller axial cut (x = 9 mm) from converged steady MRF checkpoint (gen 769): static gauge pressure (kPa), absolute |U| with streamlines, impeller-frame relative |W|, and cell-centered pressure and velocity distributions across the non-conformal cylindrical AMI interface (R = 143.85 mm). Quantitative interface conservation is verified independently by AMI net mass-flux error (3.55e-15 kg/s) and dynamic GCL (2.06e-16).</p>
   </figure>
 
   <figure id="validation-pump-sliding">
     <a class="plot-frame" href="validation-pump-sliding.png"><img loading="lazy" src="validation-pump-sliding.png" alt="Centrifugal pump sliding-mesh transient comparison between PIMPLE and 4x4 block coupling"></a>
     <div class="desc"><h4>Transient sliding-mesh parity: PIMPLE vs. 4×4 block coupling (5°–60°)</h4><nav><a href="validation-pump-sliding.png">Full resolution</a></nav></div>
-    <p>Total pressure rise, rotor torque, outer corrections (20→6), and step wall time. Plotted single run: 3.39× speedup; production 3-pair median: 3.67× (dPt = 0.085%, torque = 0.325%, AMI = 3.55e-15 kg/s).</p>
+    <p>Total pressure rise, rotor torque, outer corrections (20→6), and step wall time. Plotted single run: 3.39× speedup; median of three paired runs (v13.3): 3.67× (2.30× under strict step tolerances; dPt = 0.085%, torque = 0.325%, AMI = 3.55e-15 kg/s).</p>
   </figure>
 </article>
 
@@ -222,9 +222,9 @@ video:focus-visible,a:focus-visible{outline:2px solid #5affd9}
 <article class="case-block" id="case-mixed">
   <div class="case-head">
     <h3>Mixed-Convection CHT Channel</h3>
-    <span class="case-meta">1,920 conformal cells (1,600 fluid + 320 solid) · Ri = 1 · 1.31× speedup</span>
+    <span class="case-meta">1,920 conformal cells (1,600 fluid + 320 solid) · Ri = 1 · Block-coupled speedup: 1.31×</span>
   </div>
-  <p class="case-summary">Two-region heated channel coupling Boussinesq buoyancy in the fluid domain (0.572 m/s inlet at 300 K) with lower solid conduction heated by convection at 310 K.</p>
+  <p class="case-summary">Two-region heated channel coupling Boussinesq buoyancy in the fluid domain (0.572 m/s inlet at 300 K) with lower solid conduction heated by convection at 310 K. Block-coupled vs. segregated peak temperature difference is 7.14e-8 K on the monolithic solid configuration and 1.03e-7 K on the split-solid finite-contact variant.</p>
 
   <figure id="mesh-mixed-convection">
     <a href="mesh-mixed-convection.png"><img loading="lazy" src="mesh-mixed-convection.png" alt="Mixed-convection CHT channel domain, boundary conditions, and conformal mesh zoom"></a>
@@ -246,7 +246,7 @@ video:focus-visible,a:focus-visible{outline:2px solid #5affd9}
     <h3>NACA 0012 Airfoil</h3>
     <span class="case-meta">28,896 cells/grid (NASA TMR 2DN00) · α = 10° · Re = 6.0×10⁶ · MPI-4</span>
   </div>
-  <p class="case-summary">Fixed-cell-count near-wall spacing study comparing fine G1 (computed y+ = 0.94) and coarse G3 (computed y+ = 46.52) with k-ω SST Automatic wall treatment. Cold-start research-gate speedups reach 3.44× (G1) and 7.76× (G3), with matched-residual Cm difference 0.00778%.</p>
+  <p class="case-summary">Fixed-cell-count near-wall spacing study comparing fine G1 (computed y+ = 0.94) and coarse G3 (computed y+ = 46.52) with k-ω SST Automatic wall treatment. Cold-start runs reach the outer iteration cap (exit=7); benchmark-convergence-criterion speedups reach 3.44× (G1) and 7.76× (G3), with matched-residual (Rk20 ≈ 6e-7) Cm difference 0.00778%.</p>
 
   <figure id="mesh-naca-0012-domain">
     <a href="mesh-naca-0012-domain.png"><img loading="lazy" src="mesh-naca-0012-domain.png" alt="NACA 0012 farfield C-grid, wake topology, and leading/trailing-edge mesh"></a>
@@ -261,9 +261,9 @@ video:focus-visible,a:focus-visible{outline:2px solid #5affd9}
   </figure>
 
   <figure id="field-naca-0012">
-    <a href="field-naca-0012.png"><img loading="lazy" src="field-naca-0012.png" alt="NACA 0012 converged Cp field, velocity streamlines, leading/trailing-edge zooms, and G1 vs G3 surface Cp and y+"></a>
-    <div class="desc"><h4>Converged Cp field, velocity streamlines &amp; G1 vs. G3 surface profiles</h4><nav><a href="field-naca-0012.png">Full resolution</a></nav></div>
-    <p>Pressure coefficient Cp, normalized velocity |U|/U∞ with streamlines, leading-edge stagnation &amp; trailing-edge wake zooms, and G1/G3 surface Cp and y+ curves.</p>
+    <a href="field-naca-0012.png"><img loading="lazy" src="field-naca-0012.png" alt="NACA 0012 Cp field, velocity streamlines, leading/trailing-edge zooms, and G1 vs G3 surface Cp and y+"></a>
+    <div class="desc"><h4>8,000-iteration steadySimple Cp field, velocity streamlines &amp; G1 vs. G3 surface profiles</h4><nav><a href="field-naca-0012.png">Full resolution</a></nav></div>
+    <p>Rendered from separate 8,000-iteration steadySimple runs (exit=7; momentum/pressure residuals ~1e-10–1e-11, continuity ~3e-13, k residual ~4.6e-6): pressure coefficient Cp, normalized velocity |U|/U∞ with streamlines, stagnation/wake zooms, and G1/G3 surface Cp and y+ curves.</p>
   </figure>
 
   <figure id="validation-naca0012-loads">
@@ -276,9 +276,9 @@ video:focus-visible,a:focus-visible{outline:2px solid #5affd9}
 <article class="case-block" id="case-flat-plate">
   <div class="case-head">
     <h3>NASA TMR 2DZP Turbulent Flat Plate</h3>
-    <span class="case-meta">8,704 cells/grid (NASA TMR 2DZP) · Re/L = 5.0×10⁶ · MPI-1 · 4.58× / 2.94×</span>
+    <span class="case-meta">8,704 cells/grid (NASA TMR 2DZP) · Re/L = 5.0×10⁶ m⁻¹ (Re_L = 1.0×10⁷) · MPI-1 · 4.58× / 2.94×</span>
   </div>
-  <p class="case-summary">Zero-pressure-gradient turbulent boundary layer on two fixed-cell-count grids (G2 first-layer 0.12 mm, computed y+ = 11.23; G4 first-layer 1.50 mm, computed y+ = 141.08). Production steadyCoupled matches SIMPLE Cf/Cd/y+ within ≤ 3.84e-7 (MPI-1).</p>
+  <p class="case-summary">Zero-pressure-gradient turbulent boundary layer (U∞ = 1.0 m/s, ν = 2.0×10⁻⁷ m²/s, L = 2.0 m) on two fixed-cell-count grids (G2 first-layer 0.12 mm, plate-wide area-averaged y+ = 11.23; G4 first-layer 1.50 mm, area-averaged y+ = 141.08). Production steadyCoupled matches SIMPLE Cf/Cd/y+ within ≤ 3.84e-7 (MPI-1).</p>
 
   <figure id="mesh-flat-plate">
     <a href="mesh-flat-plate.png"><img loading="lazy" src="mesh-flat-plate.png" alt="NASA TMR 2DZP flat plate boundary conditions and near-wall mesh spacing"></a>
@@ -289,7 +289,7 @@ video:focus-visible,a:focus-visible{outline:2px solid #5affd9}
   <figure id="field-flat-plate">
     <a href="field-flat-plate.png"><img loading="lazy" src="field-flat-plate.png" alt="NASA TMR 2DZP developing boundary layer, near-wall zoom, streamwise velocity profiles, and law-of-the-wall comparison"></a>
     <div class="desc"><h4>Developing turbulent boundary-layer field, velocity profiles &amp; law of the wall</h4><nav><a href="field-flat-plate.png">Full resolution</a></nav></div>
-    <p>Converged G2 boundary-layer velocity field (vertically magnified for clarity), near-wall zoom around x = 0.97 m, four streamwise profiles, and u+ vs. y+ at Reθ ≈ 10,040.</p>
+    <p>Converged G2 boundary-layer velocity field (vertically magnified for clarity), near-wall zoom around x = 0.97 m, four streamwise profiles, and u+ vs. y+ at x = 1.334 m (Reθ = 10,040; u_τ = √(q∞ Cf(x)), local first-cell y+ = 10.65 vs. plate-averaged 11.23, compared against u+ = (1/0.41) ln(y+) + 5.0 under k-ω SST Automatic wall treatment as an internal consistency check).</p>
   </figure>
 
   <figure id="validation-flat-plate-cf">
@@ -330,14 +330,14 @@ video:focus-visible,a:focus-visible{outline:2px solid #5affd9}
 <article class="case-block" id="case-cavity-lid">
   <div class="case-head">
     <h3>Lid-Driven Cavity (Re = 1,000)</h3>
-    <span class="case-meta">8×8 to 64×64 Cartesian · Fixed-point diff &lt; 1.88e-10 · 2.39× steady / 2.13× transient</span>
+    <span class="case-meta">16×16 field; 8×8 to 64×64 scaling · Fixed-point diff &lt; 1.88e-10 · 2.39× steady / 2.13× transient (v13.3)</span>
   </div>
-  <p class="case-summary">Laminar square-cavity fixed-point parity benchmark and Cartesian refinement ladder used for MPI-4 CPR-AMG preconditioner scaling.</p>
+  <p class="case-summary">Laminar square-cavity family serving three separate purposes: (1) 16×16 Re = 1,000 steady fixed-point parity vs. SIMPLE (diff &lt; 1.88e-10, 6.74e-12 frozen-SIMPLE residual), (2) 36-step transient BDF2 vs. PIMPLE timings (measured in v13.3, regression-verified in v13.4), and (3) 8×8–64×64 MPI-4 CPR-AMG scaling. The 16×16 field below is for fixed-point parity verification and flow illustration and does not independently establish mesh independence at Re = 1,000.</p>
 
   <figure id="field-lid-driven-cavity">
-    <a href="field-lid-driven-cavity.png"><img loading="lazy" src="field-lid-driven-cavity.png" alt="Lid-driven cavity Cartesian refinement ladder, converged Re=1000 velocity streamlines, and centerline velocity profiles"></a>
-    <div class="desc"><h4>Refinement ladder, converged Re = 1,000 velocity streamlines &amp; centerline profiles</h4><nav><a href="field-lid-driven-cavity.png">Full resolution</a></nav></div>
-    <p>8×8–64×64 grid ladder, converged Re = 1,000 velocity magnitude and vortex streamlines (gen 297, exit 0), and vertical/horizontal centerline velocity profiles.</p>
+    <a href="field-lid-driven-cavity.png"><img loading="lazy" src="field-lid-driven-cavity.png" alt="Lid-driven cavity Cartesian refinement ladder, converged 16x16 Re=1000 velocity streamlines, and centerline velocity profiles"></a>
+    <div class="desc"><h4>Refinement ladder, converged 16×16 Re = 1,000 velocity streamlines &amp; centerline profiles</h4><nav><a href="field-lid-driven-cavity.png">Full resolution</a></nav></div>
+    <p>8×8–64×64 grid ladder, converged 16×16 (256-cell) Re = 1,000 velocity magnitude and vortex streamlines (gen 297, exit 0), and vertical/horizontal centerline velocity profiles.</p>
   </figure>
 </article>
 
