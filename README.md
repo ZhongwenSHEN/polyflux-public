@@ -1,10 +1,25 @@
+<div align="center">
+
 # PolyFlux
 
-English | [中文](README_zh.md)
+**Independently Developed C++20 / MPI Distributed Polyhedral FVM CFD Solver**
+
+[English](README.md) · [简体中文](README_zh.md)
+
+[![Status](https://img.shields.io/badge/status-Public%20Technical%20Preview-2563eb.svg)](docs/benchmarks.md)
+[![Kernel](https://img.shields.io/badge/kernel-C%2B%2B20%20%2F%20MPI-0f766e.svg)](docs/architecture.md)
+[![Method](https://img.shields.io/badge/method-Polyhedral%20FVM-0f766e.svg)](docs/architecture.md)
+[![Tests](https://img.shields.io/badge/CTest-233%2F233%20passed-16a34a.svg)](docs/benchmarks.md)
+[![Release](https://img.shields.io/badge/release-v13.4-64748b.svg)](docs/benchmarks.md)
+[![Core Solver](https://img.shields.io/badge/core%20solver-proprietary%20(closed--source)-334155.svg)](#known-boundaries)
+
+</div>
+
+> **Public Technical Showcase** — This repository publishes **PolyFlux's** (`v13.4`) architecture overview, engineering benchmarks, and verified simulation gallery (~78.4k lines of core C++20, 46 self-contained public headers, 38 static libraries, 233/233 CTest passing under `-Wall -Wextra -Werror`). Core solver source code and pre-built packaging remain closed-source and are not published in this repository.
+
+---
 
 PolyFlux is a distributed unstructured polyhedral finite-volume CFD solver written in C++20 and MPI. It supports arbitrary polyhedral and poly-hexcore meshes, steady and transient `4x4` pressure-velocity block-coupled solvers alongside segregated SIMPLE/PISO/PIMPLE schemes, rotating machinery (MRF, non-conformal AMI, rigid-body sliding mesh, mixing plane), multi-region conformal conjugate heat transfer (CHT) with solid-solid thermal contact resistance and Boussinesq buoyancy, and two-phase VOF.
-
-This repository serves as a public technical overview, architecture summary, and verified visual gallery for release `v13.4` (~78.4k lines of core C++20, 46 self-contained public headers, 38 static libraries, 233/233 CTest passing under `-Wall -Wextra -Werror`).
 
 [![Coolant paths over the 1.59M-cell liquid-cooled heat sink](assets/coolant-paths.webp)](assets/polyflux-cover.png)
 
@@ -118,8 +133,7 @@ Full tables, convergence tolerances, memory ratios, and verification notes are a
 
 ---
 
-## Known Boundaries and Release Status
+## Known Boundaries
 
 - **Scope limits**: Open-external large-rotor steady block coupling (`steadyCoupled`), rotating CHT, non-conformal thermal block coupling, radiation, variable properties, and compressible flows are outside the current qualified scope.
 - **High-head pump equal-budget qualification**: On a 259k-cell extreme-pressure pump case, coupled vs. segregated runs complete 1,500 equal-budget steps with `1.34% / 1.27%` pressure-rise/torque window difference, while local peak `k` and eddy-viscosity clipping remain elevated and are tracked separately from bulk load agreement.
-- **Distribution status**: This repository hosts public documentation, benchmark summaries, and rendered results only. Core solver source code and pre-built packaging are not published in this repository yet.

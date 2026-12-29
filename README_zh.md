@@ -1,10 +1,25 @@
+<div align="center">
+
 # PolyFlux
 
-[English](README.md) | 中文
+**自研 C++20 / MPI 分布式非结构多面体有限体积 CFD 求解器**
+
+[English](README.md) · [简体中文](README_zh.md)
+
+[![Status](https://img.shields.io/badge/status-Public%20Technical%20Preview-2563eb.svg)](docs/benchmarks.md)
+[![Kernel](https://img.shields.io/badge/kernel-C%2B%2B20%20%2F%20MPI-0f766e.svg)](docs/architecture.md)
+[![Method](https://img.shields.io/badge/method-Polyhedral%20FVM-0f766e.svg)](docs/architecture.md)
+[![Tests](https://img.shields.io/badge/CTest-233%2F233%20passed-16a34a.svg)](docs/benchmarks.md)
+[![Release](https://img.shields.io/badge/release-v13.4-64748b.svg)](docs/benchmarks.md)
+[![Core Solver](https://img.shields.io/badge/core%20solver-proprietary%20(closed--source)-334155.svg)](#已知边界)
+
+</div>
+
+> **公开技术展示仓库** — 本仓库展示 **PolyFlux**（`v13.4`）的整体架构、工程实测基准与真实计算结果图集（核心 C++20 约 78,400 行、46 份自包含公开头文件、38 个静态库、`-Wall -Wextra -Werror` 下 233/233 CTest 通过）。核心求解器源码与预编译分发包保持闭源，尚未在本仓库发布。
+
+---
 
 PolyFlux 是一个基于 C++20 与 MPI 开发的分布式非结构多面体有限体积（FVM）通用 CFD 求解器。支持任意非结构多面体与 Poly-Hexcore 网格，提供稳态与瞬态 `4x4` 压力-速度块耦合求解器以及传统分离式 SIMPLE/PISO/PIMPLE 族，覆盖旋转机械（MRF、非共形 AMI、刚体滑移网格、混合平面）、多区域共形流固共轭传热（CHT，含固-固接触热阻与 Boussinesq 浮升力）以及两相 VOF。
-
-本仓库为 `v13.4` 版本（核心 C++20 约 78,400 行、46 份自包含公开头文件、38 个静态库、`-Wall -Wextra -Werror` 下 233/233 CTest 通过）的公开技术说明、架构摘要与真实计算结果图集。
 
 [![159 万单元液冷散热器三维冷却液流线](assets/coolant-paths.webp)](assets/polyflux-cover.png)
 
@@ -118,8 +133,7 @@ flowchart LR
 
 ---
 
-## 已知边界与发布状态
+## 已知边界
 
 - **能力边界**：开放外流大型风轮的稳态块耦合（`steadyCoupled`）、旋转域 CHT、非共形热块耦合、辐射换热、变物性与可压缩流动暂不在当前签发范围内。
 - **极限高静压泵等预算说明**：在 25.9 万单元极端静压离心泵算例上，块耦合与分离式在 1,500 步等预算下主窗压升与轴矩偏差分别为 `1.34%` 与 `1.27%`，但局部峰值 `k` 与涡黏度裁剪占比仍偏高，与宏观载荷结果分开列示。
-- **仓库状态**：当前仓库仅公开发布技术文档、脱敏基准数据与真实计算可视化图集；求解器源码与预编译分发包尚未在本仓库发布。
