@@ -21,7 +21,7 @@ Dependencies flow strictly downward from application drivers to base types and m
 | `L11` | Native Fluent XF/CFF mesh import, `strict` / `stabilised` geometry admission, declarative JSON case configuration, runtime monitoring, `CFDRST1` checkpointing |
 | `L12` | Non-conformal AMI (`plane` / `coaxialCylinder`), rigid-body sliding meshes with sparse minimum-norm GCL, axisymmetric mixing plane, `4x4` BSR coupled solver |
 
-Codebase footprint (`v13.4`): approximately `78.4k` lines of core C++20 across `46` self-contained public headers and `111` implementation/internal `.cpp`/`.inc` files, organized into `38` static libraries and verified by `233` CTest targets.
+Codebase footprint (`v13.4`): approximately `78.4k` lines of core C++20 across `46` independently compilable public headers and `111` implementation/internal `.cpp`/`.inc` files, organized into `38` static libraries and verified by `233` CTest targets.
 
 ## 2. Block-Coupled Pressure-Velocity Solver (`4x4` BSR)
 
@@ -43,7 +43,7 @@ Q = G * (T1 - T2)      Q1 = +Q      Q2 = -Q
 T1,w - T2,w = Q * R" / A
 ```
 
-- Each interface face evaluates a single signed heat flux `Q`, guaranteeing exact interfacial energy conservation to machine precision (`~1e-15` relative imbalance).
+- Each interface face evaluates a single signed heat flux `Q`, guaranteeing interfacial energy conservation to machine precision (`~1e-15` relative imbalance).
 - Steady graph connectivity verifies that every thermal component contains at least one effective temperature anchor (fixed temperature, positive-`h` convection, or fixed-temperature velocity inlet) before solving or during `--validate-only`.
 - Boussinesq buoyancy couples temperature into the momentum body force as `b_u = -rho * V * beta * (T - T_ref) * g` via nonlinear block Gauss-Seidel iterations, tracking lag ratio `R_lag` and subtracting the affine hydrostatic baseline in closed domains without a fixed-pressure boundary.
 
